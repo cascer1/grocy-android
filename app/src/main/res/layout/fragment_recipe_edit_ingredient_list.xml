@@ -24,19 +24,19 @@
 
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.R" />
+    <import type="eu.vobar.grocy.R" />
     <variable
       name="formData"
-      type="xyz.zedler.patrick.grocy.form.FormDataRecipeEditIngredientList" />
+      type="eu.vobar.grocy.form.FormDataRecipeEditIngredientList" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.RecipeEditIngredientListViewModel" />
+      type="eu.vobar.grocy.viewmodel.RecipeEditIngredientListViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.RecipeEditIngredientListFragment" />
+      type="eu.vobar.grocy.fragment.RecipeEditIngredientListFragment" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -57,7 +57,7 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
+    <eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
       android:id="@+id/swipe"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
@@ -85,7 +85,7 @@
 
       </LinearLayout>
 
-    </xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
+    </eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

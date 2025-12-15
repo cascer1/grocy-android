@@ -25,19 +25,19 @@
 
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.R" />
+    <import type="eu.vobar.grocy.R" />
     <variable
       name="formData"
-      type="xyz.zedler.patrick.grocy.form.FormDataRecipeEdit" />
+      type="eu.vobar.grocy.form.FormDataRecipeEdit" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.RecipeEditViewModel" />
+      type="eu.vobar.grocy.viewmodel.RecipeEditViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.RecipeEditFragment" />
+      type="eu.vobar.grocy.fragment.RecipeEditFragment" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -86,7 +86,7 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
+    <eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
       android:id="@+id/swipe"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
@@ -315,7 +315,7 @@
                   app:endIconOnClickListener="@{v -> fragment.toggleScannerVisibility()}"
                   app:errorText="@{formData.productProducedNameErrorLive}">
 
-                  <xyz.zedler.patrick.grocy.view.CustomAutoCompleteTextView
+                  <eu.vobar.grocy.view.CustomAutoCompleteTextView
                     android:id="@+id/auto_complete_product"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -487,7 +487,7 @@
 
               </com.google.android.material.card.MaterialCardView>
 
-              <xyz.zedler.patrick.grocy.view.RoundedCornerImageView
+              <eu.vobar.grocy.view.RoundedCornerImageView
                 android:id="@+id/picture"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -545,7 +545,7 @@
 
       </FrameLayout>
 
-    </xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
+    </eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

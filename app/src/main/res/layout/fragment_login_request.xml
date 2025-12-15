@@ -27,16 +27,16 @@
     <import type="android.view.View" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.LoginRequestFragment" />
+      type="eu.vobar.grocy.fragment.LoginRequestFragment" />
     <variable
       name="clickUtil"
-      type="xyz.zedler.patrick.grocy.util.ClickUtil" />
+      type="eu.vobar.grocy.util.ClickUtil" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.LoginRequestViewModel" />
+      type="eu.vobar.grocy.viewmodel.LoginRequestViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout

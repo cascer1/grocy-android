@@ -24,21 +24,21 @@
   xmlns:app="http://schemas.android.com/apk/res-auto">
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.R" />
-    <import type="xyz.zedler.patrick.grocy.Constants" />
-    <import type="xyz.zedler.patrick.grocy.BuildConfig" />
+    <import type="eu.vobar.grocy.R" />
+    <import type="eu.vobar.grocy.Constants" />
+    <import type="eu.vobar.grocy.BuildConfig" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.OverviewStartViewModel" />
+      type="eu.vobar.grocy.viewmodel.OverviewStartViewModel" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.OverviewStartFragment" />
+      type="eu.vobar.grocy.fragment.OverviewStartFragment" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="clickUtil"
-      type="xyz.zedler.patrick.grocy.util.ClickUtil" />
+      type="eu.vobar.grocy.util.ClickUtil" />
   </data>
 
   <RelativeLayout
@@ -138,7 +138,7 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
+    <eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
       android:id="@+id/swipe"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
@@ -1022,7 +1022,7 @@
 
       </FrameLayout>
 
-    </xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
+    </eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
 
   </RelativeLayout>
 

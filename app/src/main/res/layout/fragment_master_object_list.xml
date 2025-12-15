@@ -24,11 +24,11 @@
   xmlns:app="http://schemas.android.com/apk/res-auto">
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.R" />
-    <import type="xyz.zedler.patrick.grocy.Constants" />
+    <import type="eu.vobar.grocy.R" />
+    <import type="eu.vobar.grocy.Constants" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.MasterObjectListViewModel" />
+      type="eu.vobar.grocy.viewmodel.MasterObjectListViewModel" />
   </data>
 
   <RelativeLayout
@@ -128,7 +128,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <xyz.zedler.patrick.grocy.view.FilterChip
+            <eu.vobar.grocy.view.FilterChip
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
               app:data="@{viewModel.filterChipLiveDataProductGroup}"/>
@@ -143,7 +143,7 @@
 
           </LinearLayout>
 
-          <xyz.zedler.patrick.grocy.view.FilterChip
+          <eu.vobar.grocy.view.FilterChip
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:data="@{viewModel.filterChipLiveDataSort}"/>
@@ -172,7 +172,7 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
+    <eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
       android:id="@+id/swipe"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
@@ -198,7 +198,7 @@
 
       </FrameLayout>
 
-    </xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
+    </eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
 
   </RelativeLayout>
 

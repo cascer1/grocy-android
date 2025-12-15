@@ -25,13 +25,13 @@
   <data>
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.LoginApiQrCodeFragment" />
+      type="eu.vobar.grocy.fragment.LoginApiQrCodeFragment" />
     <variable
       name="clickUtil"
-      type="xyz.zedler.patrick.grocy.util.ClickUtil" />
+      type="eu.vobar.grocy.util.ClickUtil" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout

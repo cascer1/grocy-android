@@ -43,7 +43,8 @@
       <FrameLayout
         android:id="@+id/frame_drawer_stock"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:visibility="gone">
 
         <LinearLayout
           android:id="@+id/linear_drawer_stock"
@@ -101,7 +102,8 @@
       <FrameLayout
         android:id="@+id/frame_shopping_list"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:visibility="gone">
 
         <LinearLayout
           android:id="@+id/linear_drawer_shopping_list"
@@ -125,6 +127,7 @@
           style="@style/Widget.Grocy.Button.IconButton"
           android:layout_marginEnd="4dp"
           android:layout_gravity="end|center_vertical"
+          android:visibility="gone"
           app:icon="@drawable/ic_round_storefront" />
 
       </FrameLayout>
@@ -263,7 +266,8 @@
         android:id="@+id/container_tasks"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:visibility="gone">
 
         <com.google.android.material.divider.MaterialDivider
           android:id="@+id/divider_drawer_tasks"

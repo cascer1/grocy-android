@@ -43,7 +43,7 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content">
 
-      <xyz.zedler.patrick.grocy.view.FormattedTextView
+      <eu.vobar.grocy.view.FormattedTextView
         android:id="@+id/formatted_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />

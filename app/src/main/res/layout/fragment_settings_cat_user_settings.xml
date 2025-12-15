@@ -25,16 +25,16 @@
 
   <data>
     <!--suppress AndroidDomInspection -->
-    <import type="xyz.zedler.patrick.grocy.fragment.SettingsCatUserSettingsFragmentDirections" />
+    <import type="eu.vobar.grocy.fragment.SettingsCatUserSettingsFragmentDirections" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.SettingsCatUserSettingsFragment" />
+      type="eu.vobar.grocy.fragment.SettingsCatUserSettingsFragment" />
     <variable
       name="clickUtil"
-      type="xyz.zedler.patrick.grocy.util.ClickUtil" />
+      type="eu.vobar.grocy.util.ClickUtil" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -100,6 +100,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:onClick="@{v -> activity.navUtil.navigate(SettingsCatUserSettingsFragmentDirections.actionSettingsCatUserSettingsFragmentToSettingsCatStockFragment())}"
+            android:visibility="gone"
             app:clickUtil="@{clickUtil}">
 
             <ImageView
@@ -126,6 +127,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:onClick="@{v -> activity.navUtil.navigate(SettingsCatUserSettingsFragmentDirections.actionSettingsCatUserSettingsFragmentToSettingsCatShoppingListFragment())}"
+            android:visibility="gone"
             app:clickUtil="@{clickUtil}">
 
             <ImageView

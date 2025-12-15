@@ -25,19 +25,19 @@
 
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.R" />
+    <import type="eu.vobar.grocy.R" />
     <variable
       name="formData"
-      type="xyz.zedler.patrick.grocy.form.FormDataMasterProductCatAmount" />
+      type="eu.vobar.grocy.form.FormDataMasterProductCatAmount" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.MasterProductCatAmountViewModel" />
+      type="eu.vobar.grocy.viewmodel.MasterProductCatAmountViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.MasterProductCatAmountFragment" />
+      type="eu.vobar.grocy.fragment.MasterProductCatAmountFragment" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout

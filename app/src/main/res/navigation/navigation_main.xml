@@ -23,11 +23,11 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:id="@+id/navigation_main"
-  app:startDestination="@id/overviewStartFragment">
+  app:startDestination="@id/choresFragment">
 
   <fragment
     android:id="@+id/purchaseFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.PurchaseFragment"
+    android:name="eu.vobar.grocy.fragment.PurchaseFragment"
     android:label="PurchaseFragment"
     tools:layout="@layout/fragment_purchase">
     <argument
@@ -74,7 +74,7 @@
   </fragment>
   <fragment
     android:id="@+id/consumeFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.ConsumeFragment"
+    android:name="eu.vobar.grocy.fragment.ConsumeFragment"
     android:label="ConsumeFragmentNew"
     tools:layout="@layout/fragment_consume">
     <argument
@@ -108,7 +108,7 @@
   </fragment>
   <fragment
     android:id="@+id/transferFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.TransferFragment"
+    android:name="eu.vobar.grocy.fragment.TransferFragment"
     android:label="TransferFragment"
     tools:layout="@layout/fragment_transfer">
     <argument
@@ -138,7 +138,7 @@
   </fragment>
   <fragment
     android:id="@+id/inventoryFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.InventoryFragment"
+    android:name="eu.vobar.grocy.fragment.InventoryFragment"
     android:label="InventoryFragment"
     tools:layout="@layout/fragment_inventory">
     <argument
@@ -168,7 +168,7 @@
   </fragment>
   <fragment
     android:id="@+id/tasksFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.TasksFragment"
+    android:name="eu.vobar.grocy.fragment.TasksFragment"
     android:label="TasksFragment"
     tools:layout="@layout/fragment_tasks">
     <deepLink
@@ -180,28 +180,28 @@
   </fragment>
   <dialog
     android:id="@+id/productOverviewBottomSheetDialogFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.bottomSheetDialog.ProductOverviewBottomSheet"
+    android:name="eu.vobar.grocy.fragment.bottomSheetDialog.ProductOverviewBottomSheet"
     android:label="ProductOverviewBottomSheetDialogFragment"
     tools:layout="@layout/fragment_bottomsheet_product_overview">
     <argument
       android:name="productDetails"
       android:defaultValue="@null"
-      app:argType="xyz.zedler.patrick.grocy.model.ProductDetails"
+      app:argType="eu.vobar.grocy.model.ProductDetails"
       app:nullable="true" />
     <argument
       android:name="stockItem"
       android:defaultValue="@null"
-      app:argType="xyz.zedler.patrick.grocy.model.StockItem"
+      app:argType="eu.vobar.grocy.model.StockItem"
       app:nullable="true" />
     <argument
       android:name="quantityUnitStock"
       android:defaultValue="@null"
-      app:argType="xyz.zedler.patrick.grocy.model.QuantityUnit"
+      app:argType="eu.vobar.grocy.model.QuantityUnit"
       app:nullable="true" />
     <argument
       android:name="location"
       android:defaultValue="@null"
-      app:argType="xyz.zedler.patrick.grocy.model.Location"
+      app:argType="eu.vobar.grocy.model.Location"
       app:nullable="true" />
     <argument
       android:name="showActions"
@@ -221,18 +221,18 @@
       app:destination="@id/inventoryFragment" />
     <argument
       android:name="quantityUnitPurchase"
-      app:argType="xyz.zedler.patrick.grocy.model.QuantityUnit"
+      app:argType="eu.vobar.grocy.model.QuantityUnit"
       app:nullable="true"
       android:defaultValue="@null" />
     <argument
       android:name="product"
-      app:argType="xyz.zedler.patrick.grocy.model.Product"
+      app:argType="eu.vobar.grocy.model.Product"
       app:nullable="true"
       android:defaultValue="@null" />
   </dialog>
   <dialog
     android:id="@+id/drawerBottomSheetDialogFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.bottomSheetDialog.DrawerBottomSheet"
+    android:name="eu.vobar.grocy.fragment.bottomSheetDialog.DrawerBottomSheet"
     android:label="DrawerBottomSheetDialogFragment"
     tools:layout="@layout/fragment_bottomsheet_drawer">
     <action
@@ -277,7 +277,7 @@
     app:destination="@id/drawerBottomSheetDialogFragment" />
   <fragment
     android:id="@+id/onboardingFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.OnboardingFragment"
+    android:name="eu.vobar.grocy.fragment.OnboardingFragment"
     android:label="OnboardingFragment"
     tools:layout="@layout/fragment_onboarding">
     <argument
@@ -296,7 +296,7 @@
     app:destination="@id/onboardingFragment" />
   <fragment
     android:id="@+id/overviewStartFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.OverviewStartFragment"
+    android:name="eu.vobar.grocy.fragment.OverviewStartFragment"
     android:label="OverviewStartFragment"
     tools:layout="@layout/fragment_overview_start" />
   <navigation
@@ -304,7 +304,7 @@
     app:startDestination="@id/loginIntroFragment">
     <fragment
       android:id="@+id/loginIntroFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.LoginIntroFragment"
+      android:name="eu.vobar.grocy.fragment.LoginIntroFragment"
       android:label="LoginIntroFragment"
       tools:layout="@layout/fragment_login_intro">
       <action
@@ -319,7 +319,7 @@
     </fragment>
     <fragment
       android:id="@+id/loginRequestFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.LoginRequestFragment"
+      android:name="eu.vobar.grocy.fragment.LoginRequestFragment"
       android:label="LoginRequestFragment"
       tools:layout="@layout/fragment_login_request">
       <argument
@@ -341,7 +341,7 @@
     </fragment>
     <fragment
       android:id="@+id/loginApiQrCodeFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.LoginApiQrCodeFragment"
+      android:name="eu.vobar.grocy.fragment.LoginApiQrCodeFragment"
       android:label="LoginApiQrCodeFragment"
       tools:layout="@layout/fragment_login_api_qr_code">
       <action
@@ -371,7 +371,7 @@
     </fragment>
     <fragment
       android:id="@+id/loginApiFormFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.LoginApiFormFragment"
+      android:name="eu.vobar.grocy.fragment.LoginApiFormFragment"
       android:label="LoginApiFormFragment"
       tools:layout="@layout/fragment_login_api_form">
       <action
@@ -404,7 +404,7 @@
     app:startDestination="@id/shoppingListFragment">
     <fragment
       android:id="@+id/shoppingListFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.ShoppingListFragment"
+      android:name="eu.vobar.grocy.fragment.ShoppingListFragment"
       android:label="ShoppingListFragment"
       tools:layout="@layout/fragment_shopping_list">
       <action
@@ -426,7 +426,7 @@
     </fragment>
     <fragment
       android:id="@+id/shoppingListItemEditFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.ShoppingListItemEditFragment"
+      android:name="eu.vobar.grocy.fragment.ShoppingListItemEditFragment"
       android:label="ShoppingListItemEditFragment"
       tools:layout="@layout/fragment_shopping_list_item_edit">
       <argument
@@ -444,7 +444,7 @@
       <argument
         android:name="shoppingListItem"
         android:defaultValue="@null"
-        app:argType="xyz.zedler.patrick.grocy.model.ShoppingListItem"
+        app:argType="eu.vobar.grocy.model.ShoppingListItem"
         app:nullable="true" />
       <deepLink
         android:id="@+id/deepLink7"
@@ -456,13 +456,13 @@
     </fragment>
     <fragment
       android:id="@+id/shoppingListEditFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.ShoppingListEditFragment"
+      android:name="eu.vobar.grocy.fragment.ShoppingListEditFragment"
       android:label="ShoppingListEditFragment"
       tools:layout="@layout/fragment_shopping_list_edit">
       <argument
         android:name="shoppingList"
         android:defaultValue="@null"
-        app:argType="xyz.zedler.patrick.grocy.model.ShoppingList"
+        app:argType="eu.vobar.grocy.model.ShoppingList"
         app:nullable="true" />
       <argument
         android:name="animateStart"
@@ -471,7 +471,7 @@
     </fragment>
     <fragment
       android:id="@+id/shoppingModeFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.ShoppingModeFragment"
+      android:name="eu.vobar.grocy.fragment.ShoppingModeFragment"
       android:label="ShoppingModeFragment"
       tools:layout="@layout/fragment_shopping_mode">
       <argument
@@ -487,7 +487,7 @@
     </fragment>
     <fragment
       android:id="@+id/shoppingModeOptionsFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.ShoppingModeOptionsFragment"
+      android:name="eu.vobar.grocy.fragment.ShoppingModeOptionsFragment"
       android:label="ShoppingModeOptionsFragment"
       tools:layout="@layout/fragment_shopping_mode_options"/>
   </navigation>
@@ -496,7 +496,7 @@
     app:startDestination="@id/settingsFragment">
     <fragment
       android:id="@+id/settingsFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsFragment"
       android:label="SettingsFragment"
       tools:layout="@layout/fragment_settings">
       <argument
@@ -537,12 +537,12 @@
     </fragment>
     <fragment
       android:id="@+id/logFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.LogFragment"
+      android:name="eu.vobar.grocy.fragment.LogFragment"
       android:label="LogFragment"
       tools:layout="@layout/fragment_log" />
     <fragment
       android:id="@+id/aboutFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.AboutFragment"
+      android:name="eu.vobar.grocy.fragment.AboutFragment"
       android:label="AboutFragment"
       tools:layout="@layout/fragment_about">
       <deepLink
@@ -551,7 +551,7 @@
     </fragment>
     <fragment
       android:id="@+id/settingsCatServerFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatServerFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatServerFragment"
       android:label="SettingsCatServerFragment"
       tools:layout="@layout/fragment_settings_cat_server">
       <deepLink
@@ -560,12 +560,12 @@
     </fragment>
     <fragment
       android:id="@+id/settingsCatAppearanceFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatAppearanceFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatAppearanceFragment"
       android:label="SettingsCatAppearanceFragment"
       tools:layout="@layout/fragment_settings_cat_appearance" />
     <fragment
       android:id="@+id/settingsCatBehaviorFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatBehaviorFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatBehaviorFragment"
       android:label="SettingsCatBehaviorFragment"
       tools:layout="@layout/fragment_settings_cat_behavior">
       <deepLink
@@ -574,7 +574,7 @@
     </fragment>
     <fragment
       android:id="@+id/settingsCatScannerFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatScannerFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatScannerFragment"
       android:label="SettingsCatScannerFragment"
       tools:layout="@layout/fragment_settings_cat_scanner">
       <deepLink
@@ -583,17 +583,17 @@
     </fragment>
     <fragment
       android:id="@+id/settingsCatStockFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatStockFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatStockFragment"
       android:label="SettingsCatStockFragment"
       tools:layout="@layout/fragment_settings_cat_stock"/>
     <fragment
       android:id="@+id/settingsCatNetworkFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatNetworkFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatNetworkFragment"
       android:label="SettingsCatNetworkFragment"
       tools:layout="@layout/fragment_settings_cat_network" />
     <fragment
       android:id="@+id/settingsCatDebuggingFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatDebuggingFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatDebuggingFragment"
       android:label="SettingsCatDebuggingFragment"
       tools:layout="@layout/fragment_settings_cat_debugging">
       <action
@@ -602,7 +602,7 @@
     </fragment>
     <fragment
       android:id="@+id/settingsCatUserSettingsFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatUserSettingsFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatUserSettingsFragment"
       android:label="SettingsCatUserSettingsFragment"
       tools:layout="@layout/fragment_settings_cat_user_settings">
       <action
@@ -614,12 +614,12 @@
     </fragment>
     <fragment
       android:id="@+id/settingsCatShoppingListFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatShoppingListFragment"
+      android:name="eu.vobar.grocy.fragment.SettingsCatShoppingListFragment"
       android:label="SettingsCatShoppingListFragment"
       tools:layout="@layout/fragment_settings_cat_shopping_list"/>
     <fragment
         android:id="@+id/settingsCatNotificationsFragment"
-        android:name="xyz.zedler.patrick.grocy.fragment.SettingsCatNotificationsFragment"
+        android:name="eu.vobar.grocy.fragment.SettingsCatNotificationsFragment"
         android:label="SettingsCatNotificationsFragment"
         tools:layout="@layout/fragment_settings_cat_notifications">
     </fragment>
@@ -630,7 +630,7 @@
 
     <fragment
       android:id="@+id/masterDataOverviewFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterDataOverviewFragment"
+      android:name="eu.vobar.grocy.fragment.MasterDataOverviewFragment"
       android:label="MasterDataOverviewFragment"
       tools:layout="@layout/fragment_master_data_overview">
       <action
@@ -642,7 +642,7 @@
     </fragment>
     <fragment
       android:id="@+id/masterObjectListFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterObjectListFragment"
+      android:name="eu.vobar.grocy.fragment.MasterObjectListFragment"
       android:label="MasterObjectListFragment"
       tools:layout="@layout/fragment_master_object_list">
       <action
@@ -674,12 +674,12 @@
     </fragment>
     <fragment
       android:id="@+id/masterLocationFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterLocationFragment"
+      android:name="eu.vobar.grocy.fragment.MasterLocationFragment"
       android:label="MasterLocationFragment"
       tools:layout="@layout/fragment_master_location">
       <argument
         android:name="location"
-        app:argType="xyz.zedler.patrick.grocy.model.Location"
+        app:argType="eu.vobar.grocy.model.Location"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -690,23 +690,23 @@
     </fragment>
     <fragment
       android:id="@+id/masterStoreFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterStoreFragment"
+      android:name="eu.vobar.grocy.fragment.MasterStoreFragment"
       android:label="MasterStoreFragment"
       tools:layout="@layout/fragment_master_store">
       <argument
         android:name="store"
-        app:argType="xyz.zedler.patrick.grocy.model.Store"
+        app:argType="eu.vobar.grocy.model.Store"
         app:nullable="true"
         android:defaultValue="@null" />
     </fragment>
     <fragment
       android:id="@+id/masterQuantityUnitFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterQuantityUnitFragment"
+      android:name="eu.vobar.grocy.fragment.MasterQuantityUnitFragment"
       android:label="MasterQuantityUnitFragment"
       tools:layout="@layout/fragment_master_quantity_unit">
       <argument
         android:name="quantityUnit"
-        app:argType="xyz.zedler.patrick.grocy.model.QuantityUnit"
+        app:argType="eu.vobar.grocy.model.QuantityUnit"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -717,18 +717,18 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductGroupFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductGroupFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductGroupFragment"
       android:label="MasterProductGroupFragment"
       tools:layout="@layout/fragment_master_product_group">
       <argument
         android:name="productGroup"
-        app:argType="xyz.zedler.patrick.grocy.model.ProductGroup"
+        app:argType="eu.vobar.grocy.model.ProductGroup"
         app:nullable="true"
         android:defaultValue="@null" />
     </fragment>
     <fragment
       android:id="@+id/masterProductFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductFragment"
       android:label="MasterProductFragment"
       tools:layout="@layout/fragment_master_product">
       <deepLink
@@ -736,7 +736,7 @@
         app:uri="@string/deep_link_masterProductFragment" />
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product"
+        app:argType="eu.vobar.grocy.model.Product"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -786,12 +786,12 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductCatOptionalFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatOptionalFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatOptionalFragment"
       android:label="MasterProductCatOptionalFragment"
       tools:layout="@layout/fragment_master_product_cat_optional">
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product"
+        app:argType="eu.vobar.grocy.model.Product"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -810,12 +810,12 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductCatLocationFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatLocationFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatLocationFragment"
       android:label="MasterProductCatLocationFragment"
       tools:layout="@layout/fragment_master_product_cat_location">
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product"
+        app:argType="eu.vobar.grocy.model.Product"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -831,12 +831,12 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductCatDueDateFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatDueDateFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatDueDateFragment"
       android:label="MasterProductCatDueDateFragment"
       tools:layout="@layout/fragment_master_product_cat_due_date">
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product"
+        app:argType="eu.vobar.grocy.model.Product"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -849,12 +849,12 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductCatAmountFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatAmountFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatAmountFragment"
       android:label="MasterProductCatAmountFragment"
       tools:layout="@layout/fragment_master_product_cat_amount">
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product"
+        app:argType="eu.vobar.grocy.model.Product"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -867,12 +867,12 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductCatQuantityUnitFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatQuantityUnitFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatQuantityUnitFragment"
       android:label="MasterProductCatQuantityUnitFragment"
       tools:layout="@layout/fragment_master_product_cat_quantity_unit">
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product"
+        app:argType="eu.vobar.grocy.model.Product"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -888,12 +888,12 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductCatBarcodesFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatBarcodesFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatBarcodesFragment"
       android:label="MasterProductCatBarcodesFragment"
       tools:layout="@layout/fragment_master_product_cat_barcodes">
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product"
+        app:argType="eu.vobar.grocy.model.Product"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -905,26 +905,26 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductCatBarcodesEditFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatBarcodesEditFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatBarcodesEditFragment"
       android:label="MasterProductCatBarcodesEditFragment"
       tools:layout="@layout/fragment_master_product_cat_barcodes_edit">
       <argument
         android:name="productBarcode"
-        app:argType="xyz.zedler.patrick.grocy.model.ProductBarcode"
+        app:argType="eu.vobar.grocy.model.ProductBarcode"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product" />
+        app:argType="eu.vobar.grocy.model.Product" />
     </fragment>
     <fragment
       android:id="@+id/masterProductCatConversionsFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatConversionsFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatConversionsFragment"
       android:label="MasterProductCatConversionsFragment"
       tools:layout="@layout/fragment_master_product_cat_conversions">
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product"
+        app:argType="eu.vobar.grocy.model.Product"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
@@ -936,35 +936,35 @@
     </fragment>
     <fragment
       android:id="@+id/masterProductCatConversionsEditFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterProductCatConversionsEditFragment"
+      android:name="eu.vobar.grocy.fragment.MasterProductCatConversionsEditFragment"
       android:label="MasterProductCatConversionsEditFragment"
       tools:layout="@layout/fragment_master_product_cat_conversions_edit">
       <argument
         android:name="conversion"
-        app:argType="xyz.zedler.patrick.grocy.model.QuantityUnitConversion"
+        app:argType="eu.vobar.grocy.model.QuantityUnitConversion"
         app:nullable="true"
         android:defaultValue="@null" />
       <argument
         android:name="product"
-        app:argType="xyz.zedler.patrick.grocy.model.Product" />
+        app:argType="eu.vobar.grocy.model.Product" />
       <action
         android:id="@+id/action_masterProductCatConversionsEditFragment_to_masterQuantityUnitFragment"
         app:destination="@id/masterQuantityUnitFragment" />
     </fragment>
     <fragment
       android:id="@+id/masterTaskCategoryFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.MasterTaskCategoryFragment"
+      android:name="eu.vobar.grocy.fragment.MasterTaskCategoryFragment"
       android:label="MasterTaskCategoryFragment"
       tools:layout="@layout/fragment_master_task_category">
       <argument
         android:name="taskCategory"
-        app:argType="xyz.zedler.patrick.grocy.model.TaskCategory"
+        app:argType="eu.vobar.grocy.model.TaskCategory"
         app:nullable="true"
         android:defaultValue="@null" />
     </fragment>
     <fragment
         android:id="@+id/editorHtmlFragment"
-        android:name="xyz.zedler.patrick.grocy.fragment.EditorHtmlFragment"
+        android:name="eu.vobar.grocy.fragment.EditorHtmlFragment"
         android:label="EditorHtmlFragment"
         tools:layout="@layout/fragment_editor_html">
       <argument
@@ -976,7 +976,7 @@
   </navigation>
   <fragment
     android:id="@+id/stockOverviewFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.StockOverviewFragment"
+    android:name="eu.vobar.grocy.fragment.StockOverviewFragment"
     android:label="StockOverviewFragment"
     tools:layout="@layout/fragment_stock_overview">
     <argument
@@ -1004,7 +1004,7 @@
   <fragment
     android:id="@+id/chooseProductFragment"
     android:label="ChooseProductFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.ChooseProductFragment"
+    android:name="eu.vobar.grocy.fragment.ChooseProductFragment"
     tools:layout="@layout/fragment_choose_product">
     <argument
       android:name="barcode"
@@ -1024,7 +1024,7 @@
   <fragment
     android:id="@+id/storedPurchasesFragment"
     android:label="StoredProductsFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.StoredPurchasesFragment"
+    android:name="eu.vobar.grocy.fragment.StoredPurchasesFragment"
     tools:layout="@layout/fragment_stored_purchases">
     <deepLink
       android:id="@+id/deepLink14"
@@ -1036,7 +1036,7 @@
   <fragment
     android:id="@+id/taskEntryEditFragment"
     android:label="TaskEntryEditFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.TaskEntryEditFragment"
+    android:name="eu.vobar.grocy.fragment.TaskEntryEditFragment"
     tools:layout="@layout/fragment_task_entry_edit">
     <argument
       android:name="action"
@@ -1044,7 +1044,7 @@
     <argument
       android:defaultValue="@null"
       android:name="taskEntry"
-      app:argType="xyz.zedler.patrick.grocy.model.Task"
+      app:argType="eu.vobar.grocy.model.Task"
       app:nullable="true" />
     <deepLink
       android:id="@+id/deepLink15"
@@ -1053,7 +1053,7 @@
   <fragment
     android:id="@+id/choresFragment"
     android:label="ChoresFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.ChoresFragment"
+    android:name="eu.vobar.grocy.fragment.ChoresFragment"
     tools:layout="@layout/fragment_chores">
     <deepLink
       android:id="@+id/deepLink16"
@@ -1070,7 +1070,7 @@
   <fragment
     android:id="@+id/stockEntriesFragment"
     android:label="StockEntriesFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.StockEntriesFragment"
+    android:name="eu.vobar.grocy.fragment.StockEntriesFragment"
     tools:layout="@layout/fragment_stock_entries">
     <argument
       android:defaultValue="@null"
@@ -1083,17 +1083,17 @@
   </fragment>
   <fragment
     android:id="@+id/choreEntryRescheduleFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.ChoreEntryRescheduleFragment"
+    android:name="eu.vobar.grocy.fragment.ChoreEntryRescheduleFragment"
     android:label="ChoreEntryRescheduleFragment"
     tools:layout="@layout/fragment_chore_entry_reschedule">
     <argument
       android:name="chore"
-      app:argType="xyz.zedler.patrick.grocy.model.Chore" />
+      app:argType="eu.vobar.grocy.model.Chore" />
   </fragment>
   <fragment
       android:id="@+id/recipesFragment"
       android:label="RecipesFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.RecipesFragment"
+      android:name="eu.vobar.grocy.fragment.RecipesFragment"
       tools:layout="@layout/fragment_recipes">
     <deepLink
         android:id="@+id/deepLink16"
@@ -1108,7 +1108,7 @@
   <fragment
       android:id="@+id/recipeEditFragment"
       android:label="RecipeEditFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.RecipeEditFragment"
+      android:name="eu.vobar.grocy.fragment.RecipeEditFragment"
       tools:layout="@layout/fragment_recipe_edit">
     <argument
         android:name="closeWhenFinished"
@@ -1120,7 +1120,7 @@
     <argument
         android:defaultValue="@null"
         android:name="recipe"
-        app:argType="xyz.zedler.patrick.grocy.model.Recipe"
+        app:argType="eu.vobar.grocy.model.Recipe"
         app:nullable="true" />
     <deepLink
         android:id="@+id/deepLink17"
@@ -1138,7 +1138,7 @@
   </fragment>
   <fragment
       android:id="@+id/recipeEditIngredientListFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.RecipeEditIngredientListFragment"
+      android:name="eu.vobar.grocy.fragment.RecipeEditIngredientListFragment"
       android:label="RecipeEditIngredientListFragment"
       tools:layout="@layout/fragment_recipe_edit_ingredient_list">
     <deepLink
@@ -1149,7 +1149,7 @@
         app:argType="string" />
     <argument
         android:name="recipe"
-        app:argType="xyz.zedler.patrick.grocy.model.Recipe"
+        app:argType="eu.vobar.grocy.model.Recipe"
         app:nullable="true"
         android:defaultValue="@null" />
     <action
@@ -1158,7 +1158,7 @@
   </fragment>
   <fragment
       android:id="@+id/recipeEditIngredientEditFragment"
-      android:name="xyz.zedler.patrick.grocy.fragment.RecipeEditIngredientEditFragment"
+      android:name="eu.vobar.grocy.fragment.RecipeEditIngredientEditFragment"
       android:label="RecipeEditIngredientEditFragment"
       tools:layout="@layout/fragment_recipe_edit_ingredient_edit">
     <deepLink
@@ -1172,12 +1172,12 @@
         app:argType="string" />
     <argument
         android:name="recipePosition"
-        app:argType="xyz.zedler.patrick.grocy.model.RecipePosition"
+        app:argType="eu.vobar.grocy.model.RecipePosition"
         app:nullable="true"
         android:defaultValue="@null" />
     <argument
         android:name="recipe"
-        app:argType="xyz.zedler.patrick.grocy.model.Recipe"
+        app:argType="eu.vobar.grocy.model.Recipe"
         app:nullable="true"
         android:defaultValue="@null" />
     <argument
@@ -1191,12 +1191,12 @@
   </fragment>
   <fragment
     android:id="@+id/stockJournalFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.StockJournalFragment"
+    android:name="eu.vobar.grocy.fragment.StockJournalFragment"
     android:label="StockJournalFragment"
     tools:layout="@layout/fragment_stock_journal"/>
   <fragment
     android:id="@+id/editorHtmlFragment2"
-    android:name="xyz.zedler.patrick.grocy.fragment.EditorHtmlFragment"
+    android:name="eu.vobar.grocy.fragment.EditorHtmlFragment"
     android:label="EditorHtmlFragment"
     tools:layout="@layout/fragment_editor_html">
     <argument
@@ -1208,7 +1208,7 @@
   <fragment
     android:id="@+id/mealPlanFragment"
     android:label="MealPlanFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.MealPlanFragment"
+    android:name="eu.vobar.grocy.fragment.MealPlanFragment"
     tools:layout="@layout/fragment_meal_plan">
     <deepLink
       android:id="@+id/deepLink20"
@@ -1216,7 +1216,7 @@
   </fragment>
   <dialog
     android:id="@+id/textBottomSheetDialogFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.bottomSheetDialog.TextBottomSheet"
+    android:name="eu.vobar.grocy.fragment.bottomSheetDialog.TextBottomSheet"
     android:label="dialog_text">
     <argument
       android:name="file"
@@ -1241,7 +1241,7 @@
     app:destination="@id/textBottomSheetDialogFragment"/>
   <fragment
     android:id="@+id/recipeFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.RecipeFragment"
+    android:name="eu.vobar.grocy.fragment.RecipeFragment"
     android:label="RecipeFragment"
     tools:layout="@layout/fragment_recipe">
     <argument
@@ -1253,7 +1253,7 @@
   </fragment>
   <fragment
     android:id="@+id/photoViewerFragment"
-    android:name="xyz.zedler.patrick.grocy.fragment.PhotoViewerFragment"
+    android:name="eu.vobar.grocy.fragment.PhotoViewerFragment"
     android:label="PhotoViewerFragment"
     tools:layout="@layout/fragment_photo_viewer">
     <argument

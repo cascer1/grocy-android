@@ -27,16 +27,16 @@
     <import type="android.view.View" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.SettingsCatShoppingListFragment" />
+      type="eu.vobar.grocy.fragment.SettingsCatShoppingListFragment" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.SettingsViewModel" />
+      type="eu.vobar.grocy.viewmodel.SettingsViewModel" />
     <variable
       name="clickUtil"
-      type="xyz.zedler.patrick.grocy.util.ClickUtil" />
+      type="eu.vobar.grocy.util.ClickUtil" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout

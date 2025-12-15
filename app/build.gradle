@@ -24,11 +24,11 @@ plugins {
 }
 
 android {
-    namespace 'xyz.zedler.patrick.grocy'
+    namespace 'eu.vobar.grocy'
     compileSdk 35
 
     defaultConfig {
-        applicationId "xyz.zedler.patrick.grocy"
+        applicationId "eu.vobar.grocy"
         minSdk 21
         targetSdk 35
         versionCode 62

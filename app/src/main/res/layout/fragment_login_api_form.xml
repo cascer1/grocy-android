@@ -26,19 +26,19 @@
     <import type="android.view.View" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.LoginApiFormFragment" />
+      type="eu.vobar.grocy.fragment.LoginApiFormFragment" />
     <variable
       name="clickUtil"
-      type="xyz.zedler.patrick.grocy.util.ClickUtil" />
+      type="eu.vobar.grocy.util.ClickUtil" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.LoginApiFormViewModel" />
+      type="eu.vobar.grocy.viewmodel.LoginApiFormViewModel" />
     <variable
       name="formData"
-      type="xyz.zedler.patrick.grocy.form.FormDataLoginApiForm" />
+      type="eu.vobar.grocy.form.FormDataLoginApiForm" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout

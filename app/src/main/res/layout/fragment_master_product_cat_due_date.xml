@@ -25,20 +25,20 @@
 
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.R" />
-    <import type="xyz.zedler.patrick.grocy.Constants" />
+    <import type="eu.vobar.grocy.R" />
+    <import type="eu.vobar.grocy.Constants" />
     <variable
       name="formData"
-      type="xyz.zedler.patrick.grocy.form.FormDataMasterProductCatDueDate" />
+      type="eu.vobar.grocy.form.FormDataMasterProductCatDueDate" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.MasterProductCatDueDateViewModel" />
+      type="eu.vobar.grocy.viewmodel.MasterProductCatDueDateViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.MasterProductCatDueDateFragment" />
+      type="eu.vobar.grocy.fragment.MasterProductCatDueDateFragment" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout

@@ -27,16 +27,16 @@
     <import type="android.view.View" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.SettingsViewModel" />
+      type="eu.vobar.grocy.viewmodel.SettingsViewModel" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.SettingsCatNotificationsFragment" />
+      type="eu.vobar.grocy.fragment.SettingsCatNotificationsFragment" />
     <variable
       name="clickUtil"
-      type="xyz.zedler.patrick.grocy.util.ClickUtil" />
+      type="eu.vobar.grocy.util.ClickUtil" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -137,13 +137,15 @@
 
           <TextView
             style="@style/Widget.Grocy.TextView.Category"
-            android:text="@string/category_stock" />
+            android:text="@string/category_stock"
+            android:visibility="gone" />
 
           <LinearLayout
             style="@style/Widget.Grocy.LinearLayout.ListItem.TwoLine.Clickable.More"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:onClick="@{v -> switchStockEnableNotifications.toggle()}">
+            android:onClick="@{v -> switchStockEnableNotifications.toggle()}"
+            android:visibility="gone">
 
             <ImageView
               android:id="@+id/image_stock_enable_notifications"
@@ -172,7 +174,7 @@
           <LinearLayout
             style="@style/Widget.Grocy.LinearLayout.ListItem.TwoLine.Clickable.More"
             app:clickUtil="@{clickUtil}"
-            android:visibility="@{viewModel.stockNotificationsEnabledLive ? View.VISIBLE : View.GONE}"
+            android:visibility="gone"
             android:onClick="@{() -> fragment.showDueSoonTimePickerDialog()}">
 
             <ImageView

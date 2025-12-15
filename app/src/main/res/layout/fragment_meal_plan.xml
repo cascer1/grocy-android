@@ -25,16 +25,16 @@
 
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.Constants" />
+    <import type="eu.vobar.grocy.Constants" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.MealPlanViewModel" />
+      type="eu.vobar.grocy.viewmodel.MealPlanViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.MealPlanFragment" />
+      type="eu.vobar.grocy.fragment.MealPlanFragment" />
   </data>
 
   <RelativeLayout
@@ -141,7 +141,7 @@
         style="@style/Widget.Grocy.Divider.Margin"
         android:layout_marginBottom="0dp" />
 
-      <xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
+      <eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
         android:id="@+id/swipe"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -157,7 +157,7 @@
           android:layout_width="match_parent"
           android:layout_height="match_parent" />
 
-      </xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
+      </eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
 
     </LinearLayout>
 

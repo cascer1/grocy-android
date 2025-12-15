@@ -24,13 +24,13 @@
     <import type="android.view.View" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.ChoresViewModel" />
+      type="eu.vobar.grocy.viewmodel.ChoresViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.ChoresFragment" />
+      type="eu.vobar.grocy.fragment.ChoresFragment" />
   </data>
 
   <RelativeLayout
@@ -145,12 +145,12 @@
           android:paddingStart="12dp"
           android:paddingEnd="12dp">
 
-          <xyz.zedler.patrick.grocy.view.FilterChip
+          <eu.vobar.grocy.view.FilterChip
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:data="@{viewModel.filterChipLiveDataStatus}"/>
 
-          <xyz.zedler.patrick.grocy.view.FilterChip
+          <eu.vobar.grocy.view.FilterChip
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:data="@{viewModel.filterChipLiveDataAssignment}"/>
@@ -163,7 +163,7 @@
             android:layout_gravity="center_vertical"
             android:background="?attr/colorOutlineVariant" />
 
-          <xyz.zedler.patrick.grocy.view.FilterChip
+          <eu.vobar.grocy.view.FilterChip
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:data="@{viewModel.filterChipLiveDataSort}"/>
@@ -192,7 +192,7 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
+    <eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
       android:id="@+id/swipe"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
@@ -218,7 +218,7 @@
 
       </FrameLayout>
 
-    </xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
+    </eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
 
   </RelativeLayout>
 

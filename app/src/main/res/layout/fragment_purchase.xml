@@ -25,20 +25,20 @@
 
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.R" />
-    <import type="xyz.zedler.patrick.grocy.Constants" />
+    <import type="eu.vobar.grocy.R" />
+    <import type="eu.vobar.grocy.Constants" />
     <variable
       name="formData"
-      type="xyz.zedler.patrick.grocy.form.FormDataPurchase" />
+      type="eu.vobar.grocy.form.FormDataPurchase" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.PurchaseViewModel" />
+      type="eu.vobar.grocy.viewmodel.PurchaseViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.PurchaseFragment" />
+      type="eu.vobar.grocy.fragment.PurchaseFragment" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -117,7 +117,7 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
+    <eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout
       android:id="@+id/swipe"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
@@ -271,7 +271,7 @@
                   app:errorIconDrawable="@{null}"
                   app:errorText="@{formData.productNameErrorLive}">
 
-                  <xyz.zedler.patrick.grocy.view.CustomAutoCompleteTextView
+                  <eu.vobar.grocy.view.CustomAutoCompleteTextView
                     android:id="@+id/auto_complete_purchase_product"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -298,7 +298,7 @@
                 android:paddingStart="52dp"
                 android:paddingEnd="16dp">
 
-                <xyz.zedler.patrick.grocy.view.InputChip
+                <eu.vobar.grocy.view.InputChip
                   android:id="@+id/barcode_chip"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
@@ -768,7 +768,7 @@
 
       </FrameLayout>
 
-    </xyz.zedler.patrick.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
+    </eu.vobar.grocy.view.swiperefreshlayout.CustomSwipeRefreshLayout>
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

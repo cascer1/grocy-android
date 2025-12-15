@@ -24,7 +24,7 @@
     <import type="android.view.View" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
   </data>
 
   <RelativeLayout
@@ -48,7 +48,7 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <xyz.zedler.patrick.grocy.view.Summernote
+    <eu.vobar.grocy.view.Summernote
       android:id="@+id/summernote"
       android:layout_width="match_parent"
       android:layout_height="match_parent"

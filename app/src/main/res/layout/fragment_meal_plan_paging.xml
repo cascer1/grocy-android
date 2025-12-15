@@ -25,16 +25,16 @@
 
   <data>
     <import type="android.view.View" />
-    <import type="xyz.zedler.patrick.grocy.Constants" />
+    <import type="eu.vobar.grocy.Constants" />
     <variable
       name="viewModel"
-      type="xyz.zedler.patrick.grocy.viewmodel.MealPlanViewModel" />
+      type="eu.vobar.grocy.viewmodel.MealPlanViewModel" />
     <variable
       name="activity"
-      type="xyz.zedler.patrick.grocy.activity.MainActivity" />
+      type="eu.vobar.grocy.activity.MainActivity" />
     <variable
       name="fragment"
-      type="xyz.zedler.patrick.grocy.fragment.MealPlanFragment" />
+      type="eu.vobar.grocy.fragment.MealPlanFragment" />
   </data>
 
   <androidx.recyclerview.widget.RecyclerView
