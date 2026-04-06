@@ -28,6 +28,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.PreferenceManager;
+import com.google.android.material.datepicker.MaterialDatePicker;
 import eu.vobar.grocy.Constants.ARGUMENT;
 import eu.vobar.grocy.R;
 import eu.vobar.grocy.activity.MainActivity;
@@ -85,31 +86,30 @@ public class ChoreEntryBottomSheet extends BaseBottomSheetDialogFragment {
       binding.cardDescription.setText(chore.getDescription());
     }
 
-    binding.toolbar.getMenu().findItem(R.id.action_skip_next_chore_schedule)
-        .setVisible(VersionUtil.isGrocyServerMin320(sharedPrefs));
-    binding.toolbar.getMenu().findItem(R.id.action_reschedule_next_execution)
-        .setVisible(VersionUtil.isGrocyServerMin330(sharedPrefs));
+    binding.toolbar.getMenu().clear();
 
-    ResUtil.tintMenuItemIcons(activity, binding.toolbar.getMenu());
-    binding.toolbar.setOnMenuItemClickListener(item -> {
-      if (item.getItemId() == R.id.action_track_next_chore_schedule) {
-        activity.getCurrentFragment().trackNextChoreSchedule(choreEntry);
+    binding.buttonTrackToday.setOnClickListener(v -> {
+      activity.getCurrentFragment().trackChoreExecutedToday(choreEntry);
+      dismiss();
+    });
+
+    binding.buttonTrackOnDate.setOnClickListener(v -> {
+      showDatePicker(date -> {
+        activity.getCurrentFragment().trackChoreExecutedOnDate(choreEntry, date);
         dismiss();
-        return true;
-      } else if (item.getItemId() == R.id.action_skip_next_chore_schedule) {
-        activity.getCurrentFragment().skipNextChoreSchedule(choreEntry);
+      });
+    });
+
+    binding.buttonSkip.setOnClickListener(v -> {
+      activity.getCurrentFragment().skipChoreExecution(choreEntry);
+      dismiss();
+    });
+
+    binding.buttonReschedule.setOnClickListener(v -> {
+      showDatePicker(date -> {
+        activity.getCurrentFragment().rescheduleChoreOnDate(choreEntry, date);
         dismiss();
-        return true;
-      } else if (item.getItemId() == R.id.action_track_chore_execution) {
-        activity.getCurrentFragment().trackChoreExecutionNow(choreEntry);
-        dismiss();
-        return true;
-      } else if (item.getItemId() == R.id.action_reschedule_next_execution) {
-        activity.getCurrentFragment().rescheduleNextExecution(choreEntry);
-        dismiss();
-        return true;
-      }
-      return false;
+      });
     });
 
     ChoreDetails.getChoreDetails(dlHelper, chore.getId(), choreDetails -> {
@@ -120,12 +120,12 @@ public class ChoreEntryBottomSheet extends BaseBottomSheetDialogFragment {
       if (NumUtil.isStringDouble(choreDetails.getAverageExecutionFrequencyHours())) {
         double avgFreq = NumUtil.toDouble(choreDetails.getAverageExecutionFrequencyHours());
         int avgFreqDays = (int) Math.round(avgFreq / 24);
-        binding.trackedCount.setText(
+        binding.averageExecutionFrequency.setText(
             getString(R.string.property_average_execution_frequency),
             dateUtil.getHumanDuration(avgFreqDays)
         );
       } else {
-        binding.trackedCount.setText(
+        binding.averageExecutionFrequency.setText(
             getString(R.string.property_average_execution_frequency),
             getString(R.string.subtitle_none)
         );
@@ -161,5 +161,22 @@ public class ChoreEntryBottomSheet extends BaseBottomSheetDialogFragment {
   @Override
   public String toString() {
     return TAG;
+  }
+
+  private void showDatePicker(OnDateSelectedListener listener) {
+    MaterialDatePicker<Long> picker = MaterialDatePicker.Builder.datePicker()
+        .setTitleText(R.string.property_next_estimated_tracking)
+        .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
+        .setTheme(R.style.ThemeOverlay_Grocy_DatePicker)
+        .build();
+    picker.addOnPositiveButtonClickListener(selection -> {
+      String date = DateUtil.DATE_FORMAT.format(selection);
+      listener.onDateSelected(date);
+    });
+    picker.show(getChildFragmentManager(), "DATE_PICKER");
+  }
+
+  interface OnDateSelectedListener {
+    void onDateSelected(String date);
   }
 }

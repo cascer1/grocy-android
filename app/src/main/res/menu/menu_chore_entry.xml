@@ -23,27 +23,4 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
 
-  <item
-    android:id="@+id/action_track_next_chore_schedule"
-    android:icon="@drawable/ic_round_play_arrow"
-    android:title="@string/action_track_next_chore_schedule"
-    app:showAsAction="always" />
-
-  <item
-    android:id="@+id/action_skip_next_chore_schedule"
-    android:icon="@drawable/ic_round_skip_next"
-    android:title="@string/action_skip_next_chore_schedule"
-    app:showAsAction="ifRoom" />
-
-  <item
-    android:id="@+id/action_track_chore_execution"
-    android:icon="@drawable/ic_round_play_arrow"
-    android:title="@string/action_track_chore_execution"
-    app:showAsAction="never" />
-
-  <item
-    android:id="@+id/action_reschedule_next_execution"
-    android:title="@string/action_reschedule_next_execution"
-    app:showAsAction="never" />
-
 </menu>

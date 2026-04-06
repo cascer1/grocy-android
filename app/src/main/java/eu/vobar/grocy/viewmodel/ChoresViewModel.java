@@ -39,6 +39,7 @@ import eu.vobar.grocy.Constants.SETTINGS.CHORES;
 import eu.vobar.grocy.Constants.SETTINGS_DEFAULT;
 import eu.vobar.grocy.R;
 import eu.vobar.grocy.api.GrocyApi;
+import eu.vobar.grocy.api.GrocyApi.ENTITY;
 import eu.vobar.grocy.fragment.ChoresFragmentArgs;
 import eu.vobar.grocy.helper.DownloadHelper;
 import eu.vobar.grocy.model.Chore;
@@ -288,6 +289,36 @@ public class ChoresViewModel extends BaseViewModel {
           showNetworkErrorMessage(error);
           if (debug) {
             Log.i(TAG, "executeChore: " + error);
+          }
+          downloadData(false);
+        }
+    );
+  }
+
+  public void rescheduleChore(ChoreEntry choreEntry, @Nullable String dateTime) {
+    JSONObject jsonObject = new JSONObject();
+    try {
+      jsonObject.put("rescheduled_date", dateTime != null ? dateTime : JSONObject.NULL);
+      jsonObject.put("rescheduled_next_execution_assigned_to_user_id", "");
+    } catch (JSONException e) {
+      if (debug) {
+        Log.e(TAG, "rescheduleChore: " + e);
+      }
+    }
+
+    dlHelper.put(
+        grocyApi.getObject(ENTITY.CHORES, choreEntry.getChoreId()),
+        jsonObject,
+        response -> {
+          downloadData(false);
+          if (debug) {
+            Log.i(TAG, "rescheduleChore: " + response);
+          }
+        },
+        error -> {
+          showNetworkErrorMessage(error);
+          if (debug) {
+            Log.e(TAG, "rescheduleChore: " + error);
           }
           downloadData(false);
         }

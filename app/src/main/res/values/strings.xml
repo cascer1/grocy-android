@@ -151,6 +151,10 @@
   <string name="action_skip_next_chore_schedule">Skip next chore schedule</string>
   <!-- The same string is also in the web interface: Chore overview (maybe you can get the translation from there to prevent different translations for the same string) -->
   <string name="action_reschedule_next_execution">Reschedule next execution</string>
+  <string name="action_mark_chore_executed_today">Done today</string>
+  <string name="action_mark_chore_executed_on_date">Done on other date</string>
+  <string name="action_skip_execution">Skip</string>
+  <string name="action_reschedule_on_date">Reschedule</string>
   <string name="action_put_missing_products_on_shopping_list">Put missing products on shopping list</string>
   <!-- This is the action part of "Backup to file" or "Backup data" -->
   <string name="action_backup">Backup</string>

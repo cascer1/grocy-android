@@ -20,15 +20,20 @@
 
 package eu.vobar.grocy.fragment;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import com.google.android.material.datepicker.MaterialDatePicker;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
@@ -38,7 +43,6 @@ import eu.vobar.grocy.activity.MainActivity;
 import eu.vobar.grocy.adapter.ChoreEntryAdapter;
 import eu.vobar.grocy.adapter.ChoreEntryAdapter.ChoreEntryAdapterListener;
 import eu.vobar.grocy.behavior.AppBarBehavior;
-import eu.vobar.grocy.behavior.SwipeBehavior;
 import eu.vobar.grocy.behavior.SystemBarBehavior;
 import eu.vobar.grocy.databinding.FragmentChoresBinding;
 import eu.vobar.grocy.fragment.bottomSheetDialog.ChoreEntryBottomSheet;
@@ -49,7 +53,9 @@ import eu.vobar.grocy.model.Event;
 import eu.vobar.grocy.model.InfoFullscreen;
 import eu.vobar.grocy.model.SnackbarMessage;
 import eu.vobar.grocy.util.ClickUtil;
-import eu.vobar.grocy.util.VersionUtil;
+import eu.vobar.grocy.util.DateUtil;
+import eu.vobar.grocy.util.ResUtil;
+import eu.vobar.grocy.util.UiUtil;
 import eu.vobar.grocy.util.ViewUtil;
 import eu.vobar.grocy.viewmodel.ChoresViewModel;
 
@@ -61,7 +67,7 @@ public class ChoresFragment extends BaseFragment implements ChoreEntryAdapterLis
   private ChoresViewModel viewModel;
   private AppBarBehavior appBarBehavior;
   private ClickUtil clickUtil;
-  private SwipeBehavior swipeBehavior;
+  private ItemTouchHelper itemTouchHelper;
   private FragmentChoresBinding binding;
   private InfoFullscreenHelper infoFullscreenHelper;
 
@@ -182,75 +188,120 @@ public class ChoresFragment extends BaseFragment implements ChoreEntryAdapterLis
       }
     });
 
-    if (swipeBehavior == null) {
-      swipeBehavior = new SwipeBehavior(
-          activity,
-          swipeStarted -> binding.swipe.setEnabled(!swipeStarted)
-      ) {
-        @Override
-        public void instantiateUnderlayButton(
-            RecyclerView.ViewHolder viewHolder,
-            List<UnderlayButton> underlayButtons
-        ) {
-          if (!(binding.recycler.getAdapter() instanceof ChoreEntryAdapter)) return;
-          int position = viewHolder.getAdapterPosition();
-          ChoreEntry entry = ((ChoreEntryAdapter) binding.recycler.getAdapter())
-              .getEntryForPos(position);
-          if (entry == null) {
-            return;
-          }
-            underlayButtons.add(new UnderlayButton(
-                    activity,
-                    R.drawable.ic_round_schedule,
-                    pos -> {
-                        swipeBehavior.recoverLatestSwipedItem();
-                        ChoreEntry entry1 = ((ChoreEntryAdapter) binding.recycler.getAdapter())
-                                .getEntryForPos(position);
-                        if (entry1 == null) return;
-                        new Handler().postDelayed(
-                                () -> viewModel.executeChore(entry1, entry1.getNextEstimatedExecutionTime(), false),
-                                100
-                        );
-                    }
-            ));
-          underlayButtons.add(new UnderlayButton(
-              activity,
-              R.drawable.ic_round_play_arrow,
-              pos -> {
-                swipeBehavior.recoverLatestSwipedItem();
-                ChoreEntry entry1 = ((ChoreEntryAdapter) binding.recycler.getAdapter())
-                    .getEntryForPos(position);
-                if (entry1 == null) return;
-                // Execute NOW: tracked_time = today (yyyy-MM-dd)
-                String today = new eu.vobar.grocy.util.DateUtil(activity)
-                    .getCurrentDateWithoutTimeStr();
-                new Handler().postDelayed(
-                    () -> viewModel.executeChore(entry1, today, false),
-                    100
-                );
-              }
-          ));
-            underlayButtons.add(new UnderlayButton(
-                    activity,
-                    R.drawable.ic_round_skip_next,
-                    pos -> {
-                        swipeBehavior.recoverLatestSwipedItem();
-                        ChoreEntry entry1 = ((ChoreEntryAdapter) binding.recycler.getAdapter())
-                                .getEntryForPos(position);
-                        if (entry1 == null) return;
-                        // Execute NOW: tracked_time = today (yyyy-MM-dd)
-                        String today = new eu.vobar.grocy.util.DateUtil(activity)
-                                .getCurrentDateWithoutTimeStr();
-                        new Handler().postDelayed(
-                                () -> viewModel.executeChore(entry1, today, true),
-                                100
-                        );
-                    }
-            ));
-        }
-      };
+    final int colorGreen = ResUtil.getColor(activity, R.attr.colorCustomGreen);
+    final int colorOnGreen = ResUtil.getColor(activity, R.attr.colorOnCustomGreen);
+    final int colorOrange = ResUtil.getColor(activity, R.attr.colorCustomOrange);
+    final int colorOnOrange = ResUtil.getColor(activity, R.attr.colorOnCustomOrange);
+    final Drawable iconPlay = ResourcesCompat.getDrawable(
+        getResources(), R.drawable.ic_round_play_arrow, null
+    );
+    if (iconPlay != null) {
+      iconPlay.setTint(colorOnGreen);
     }
-    swipeBehavior.attachToRecyclerView(binding.recycler);
+    final Drawable iconSchedule = ResourcesCompat.getDrawable(
+        getResources(), R.drawable.ic_round_schedule, null
+    );
+    if (iconSchedule != null) {
+      iconSchedule.setTint(colorOnOrange);
+    }
+    final Paint paint = new Paint();
+
+    if (itemTouchHelper == null) {
+      itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.RIGHT | ItemTouchHelper.LEFT) {
+        @Override
+        public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
+          return false;
+        }
+
+        @Override
+        public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
+          int position = viewHolder.getAdapterPosition();
+          ChoreEntry entry = ((ChoreEntryAdapter) binding.recycler.getAdapter()).getEntryForPos(position);
+          if (entry != null) {
+            if (direction == ItemTouchHelper.RIGHT) {
+              trackChoreExecutedToday(entry);
+            } else if (direction == ItemTouchHelper.LEFT) {
+              showDatePicker(date -> trackChoreExecutedOnDate(entry, date), () -> {
+                // Reset item if cancelled
+                binding.recycler.getAdapter().notifyItemChanged(position);
+              });
+            }
+          }
+        }
+
+        @Override
+        public void onChildDraw(
+            @NonNull Canvas c,
+            @NonNull RecyclerView recyclerView,
+            @NonNull RecyclerView.ViewHolder viewHolder,
+            float dX, float dY,
+            int actionState,
+            boolean isCurrentlyActive
+        ) {
+          if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
+            View itemView = viewHolder.itemView;
+
+            if (dX > 0) {
+              // SWIPE RIGHT (GREEN)
+              paint.setColor(colorGreen);
+              c.drawRect(
+                  (float) itemView.getLeft(), (float) itemView.getTop(),
+                  (float) itemView.getLeft() + dX, (float) itemView.getBottom(),
+                  paint
+              );
+
+              // DRAW ICON
+              if (iconPlay != null) {
+                int iconSize = UiUtil.dpToPx(activity, 24);
+                int margin = (itemView.getHeight() - iconSize) / 2;
+                int iconLeft = itemView.getLeft() + margin;
+                int iconTop = itemView.getTop() + margin;
+                int iconRight = iconLeft + iconSize;
+                int iconBottom = iconTop + iconSize;
+
+                // Only draw if we have enough space
+                if (dX > margin) {
+                  iconPlay.setBounds(iconLeft, iconTop, iconRight, iconBottom);
+                  iconPlay.draw(c);
+                }
+              }
+            } else if (dX < 0) {
+              // SWIPE LEFT (ORANGE)
+              paint.setColor(colorOrange);
+              c.drawRect(
+                  (float) itemView.getRight() + dX, (float) itemView.getTop(),
+                  (float) itemView.getRight(), (float) itemView.getBottom(),
+                  paint
+              );
+
+              // DRAW ICON
+              if (iconSchedule != null) {
+                int iconSize = UiUtil.dpToPx(activity, 24);
+                int margin = (itemView.getHeight() - iconSize) / 2;
+                int iconRight = itemView.getRight() - margin;
+                int iconTop = itemView.getTop() + margin;
+                int iconLeft = iconRight - iconSize;
+                int iconBottom = iconTop + iconSize;
+
+                // Only draw if we have enough space
+                if (Math.abs(dX) > margin) {
+                  iconSchedule.setBounds(iconLeft, iconTop, iconRight, iconBottom);
+                  iconSchedule.draw(c);
+                }
+              }
+            }
+          }
+          super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
+        }
+
+        @Override
+        public void onSelectedChanged(@Nullable RecyclerView.ViewHolder viewHolder, int actionState) {
+          super.onSelectedChanged(viewHolder, actionState);
+          binding.swipe.setEnabled(actionState != ItemTouchHelper.ACTION_STATE_SWIPE);
+        }
+      });
+      itemTouchHelper.attachToRecyclerView(binding.recycler);
+    }
 
     hideDisabledFeatures();
 
@@ -294,9 +345,6 @@ public class ChoresFragment extends BaseFragment implements ChoreEntryAdapterLis
       viewModel.showErrorMessage();
       return;
     }
-    if (swipeBehavior != null) {
-      swipeBehavior.recoverLatestSwipedItem();
-    }
     Bundle bundle = new Bundle();
     bundle.putParcelable(ARGUMENT.CHORE, chore);
     bundle.putParcelable(ARGUMENT.CHORE_ENTRY, choreEntry);
@@ -316,6 +364,28 @@ public class ChoresFragment extends BaseFragment implements ChoreEntryAdapterLis
   @Override
   public void trackChoreExecutionNow(ChoreEntry choreEntry) {
     viewModel.executeChore(choreEntry, null, false);
+  }
+
+  @Override
+  public void trackChoreExecutedToday(ChoreEntry choreEntry) {
+    String today = new DateUtil(activity).getCurrentDateWithoutTimeStr();
+    viewModel.executeChore(choreEntry, today, false);
+  }
+
+  @Override
+  public void trackChoreExecutedOnDate(ChoreEntry choreEntry, String date) {
+    viewModel.executeChore(choreEntry, date, false);
+  }
+
+  @Override
+  public void skipChoreExecution(ChoreEntry choreEntry) {
+    String today = new DateUtil(activity).getCurrentDateWithoutTimeStr();
+    viewModel.executeChore(choreEntry, today, true);
+  }
+
+  @Override
+  public void rescheduleChoreOnDate(ChoreEntry choreEntry, String date) {
+    viewModel.rescheduleChore(choreEntry, date);
   }
 
   @Override
@@ -363,6 +433,25 @@ public class ChoresFragment extends BaseFragment implements ChoreEntryAdapterLis
     activity.hideKeyboard();
     binding.editTextSearch.setText("");
     viewModel.setIsSearchVisible(false);
+  }
+
+  private void showDatePicker(OnDateSelectedListener onDateSelected, Runnable onCancel) {
+    MaterialDatePicker<Long> picker = MaterialDatePicker.Builder.datePicker()
+        .setTitleText(R.string.property_next_estimated_tracking)
+        .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
+        .setTheme(R.style.ThemeOverlay_Grocy_DatePicker)
+        .build();
+    picker.addOnPositiveButtonClickListener(selection -> {
+      String date = DateUtil.DATE_FORMAT.format(selection);
+      onDateSelected.onDateSelected(date);
+    });
+    picker.addOnCancelListener(dialog -> onCancel.run());
+    picker.addOnNegativeButtonClickListener(view -> onCancel.run());
+    picker.show(getChildFragmentManager(), "DATE_PICKER");
+  }
+
+  interface OnDateSelectedListener {
+    void onDateSelected(String date);
   }
 
   @NonNull

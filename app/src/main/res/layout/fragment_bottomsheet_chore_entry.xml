@@ -32,8 +32,7 @@
     <com.google.android.material.appbar.MaterialToolbar
       android:id="@+id/toolbar"
       style="@style/Widget.Grocy.Toolbar.Start"
-      app:title="@string/title_chore"
-      app:menu="@menu/menu_chore_entry" />
+      app:title="@string/title_chore" />
 
     <ProgressBar
       android:id="@+id/progress_confirmation"
@@ -75,6 +74,46 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginVertical="8dp" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_track_today"
+        style="@style/Widget.Grocy.Button.TextButton.Icon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:text="@string/action_mark_chore_executed_today"
+        app:icon="@drawable/ic_round_play_arrow"
+        android:textAlignment="viewStart" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_track_on_date"
+        style="@style/Widget.Grocy.Button.TextButton.Icon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:text="@string/action_mark_chore_executed_on_date"
+        app:icon="@drawable/ic_round_event"
+        android:textAlignment="viewStart" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_skip"
+        style="@style/Widget.Grocy.Button.TextButton.Icon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:text="@string/action_skip_execution"
+        app:icon="@drawable/ic_round_skip_next"
+        android:textAlignment="viewStart" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_reschedule"
+        style="@style/Widget.Grocy.Button.TextButton.Icon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:text="@string/action_reschedule_on_date"
+        app:icon="@drawable/ic_round_schedule"
+        android:textAlignment="viewStart" />
 
       <eu.vobar.grocy.view.ListItem
         android:id="@+id/tracked_count"

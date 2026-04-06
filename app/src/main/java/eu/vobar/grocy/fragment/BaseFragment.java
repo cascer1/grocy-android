@@ -157,6 +157,14 @@ public class BaseFragment extends Fragment {
 
   public void trackChoreExecutionNow(ChoreEntry choreEntry) {}
 
+  public void trackChoreExecutedToday(ChoreEntry choreEntry) {}
+
+  public void trackChoreExecutedOnDate(ChoreEntry choreEntry, String date) {}
+
+  public void skipChoreExecution(ChoreEntry choreEntry) {}
+
+  public void rescheduleChoreOnDate(ChoreEntry choreEntry, String date) {}
+
   public void rescheduleNextExecution(ChoreEntry choreEntry) {}
 
   public void toggleDoneStatus(Task task) {}
